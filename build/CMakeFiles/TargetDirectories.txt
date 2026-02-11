@@ -1,0 +1,3 @@
+/home/rooot/Desktop/cinder-app/build/CMakeFiles/demo.dir
+/home/rooot/Desktop/cinder-app/build/CMakeFiles/edit_cache.dir
+/home/rooot/Desktop/cinder-app/build/CMakeFiles/rebuild_cache.dir

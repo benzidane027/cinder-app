@@ -1,0 +1,1 @@
+/usr/bin/c++ -g CMakeFiles/demo.dir/src/main.cpp.o -o demo   -L/home/rooot/Cinder/lib/linux/x86_64/ogl/Debug  -Wl,-rpath,/home/rooot/Cinder/lib/linux/x86_64/ogl/Debug -lcinder -lpthread -ldl -lGL -lX11 -lXi -lXrandr -lXxf86vm -lXinerama -lXcursor -lasound -lpulse -lcurl -lmpg123 -lsndfile -lfontconfig 

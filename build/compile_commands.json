@@ -1,0 +1,7 @@
+[
+{
+  "directory": "/home/rooot/Desktop/cinder-app/build",
+  "command": "/usr/bin/c++  -I/home/rooot/Cinder/include -g -std=gnu++17 -o CMakeFiles/demo.dir/src/main.cpp.o -c /home/rooot/Desktop/cinder-app/src/main.cpp",
+  "file": "/home/rooot/Desktop/cinder-app/src/main.cpp"
+}
+]
