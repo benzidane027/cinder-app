@@ -18,13 +18,15 @@ using namespace ci::app;
 class Main : public App
 {
 private:
-
     const float RAYON = 10.0f;
     const float SPEED = 5.0f;
 
     std::string Direction = "TO_RIGHT";
     float X_Direction = WIDTH_FRAME_X / 2;
     float Y_Direction = HEIGHT_FRAME_Y / 2;
+
+    std::deque<vec2> TracingPoints;
+    size_t MaxTracingPoints = 1;
 
     void setup() override
     {
@@ -48,6 +50,7 @@ public:
         Increment();
         drawButtons();
         drawHead();
+        drawTracingPoints();
     }
     void update() override
     {
@@ -98,10 +101,17 @@ public:
         gl::color(1, 0, 0);
         gl::drawStrokedCircle(vec2(X_Direction, Y_Direction), RAYON, -1);
     }
+    void drawTracingPoints()
+    {
+        gl::color(1, 0, 0);
+
+        for (auto &point : TracingPoints)
+            gl::drawStrokedCircle(point, RAYON, -1);
+    }
     void Increment()
     {
         if (Direction == "TO_RIGHT")
-        {   
+        {
             if (X_Direction + RAYON < WIDTH_FRAME_X)
                 X_Direction += SPEED;
         }
@@ -120,11 +130,17 @@ public:
             if (Y_Direction + RAYON < HEIGHT_FRAME_Y)
                 Y_Direction += SPEED;
         }
+
+        if (TracingPoints.size() > MaxTracingPoints)
+        {
+            TracingPoints.pop_front();
+        }
+        TracingPoints.push_back(vec2(X_Direction +20, Y_Direction));
     }
 };
 
 CINDER_APP(Main, RendererGl, [](App::Settings *settings)
-           {
+{
     RendererGl::Options options;
     options.msaa(MSAA_X);  
     settings->setDefaultRenderer(RendererGl::create(options));
